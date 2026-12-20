@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="pm-studio-release" content="install-shell-v3.6"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111b1d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="PM Studio 3.6"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>PM Studio 3.6</title><style>html{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#111b1d;color:#e8f3ec;font:17px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}main{max-width:34rem;margin:0 auto;padding:32px 20px}h1{font-size:2.1rem;line-height:1.16;margin:14px 0}h2{font-size:1.15rem;line-height:1.3;margin:0 0 10px}p{color:#aabfb8;margin:8px 0 14px}.card{border:1px solid #334648;border-radius:18px;padding:20px;background:#1a292b;margin-top:20px}.eyebrow{font-size:.9rem;color:#91dfc1;font-weight:650}button,a.action{display:block;text-align:center;width:100%;font:inherit;font-weight:700;border-radius:12px;padding:13px;margin-top:12px;text-decoration:none;min-height:48px}button{background:#91dfc1;color:#12362b;border:0}button:disabled{opacity:.65}a.action{color:#91dfc1;border:1px solid #475d59}#status{font-weight:650;color:#d4e8df;overflow-wrap:anywhere}.fine{font-size:.9rem}strong{color:#e8f3ec}ol{padding-left:22px;color:#d6e7e0}li{margin:5px 0}[hidden]{display:none!important}</style></head><body><main><div class="eyebrow">OFFLINE EDITION · V3.6</div><h1>PM Studio 3.6</h1><p>33 foundation lessons and 202 interview cases, ready to study when downloaded.</p><section class="card" id="installHelp"><h2>Add to your iPhone Home Screen</h2><ol><li>Open this page in the Safari app.</li><li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> and tap <strong>Add</strong>.</li></ol><p class="fine">You can install now. There is no need to wait for the course download first. If Add to Home Screen is missing, scroll the share menu to Edit Actions.</p></section><section class="card"><h2>Offline course</h2><div id="status" role="status" aria-live="polite">Course not downloaded yet.</div><p id="detail" class="fine">After adding to Home Screen, open the new icon while connected and download the course. Keep that window open.</p><button id="download">Download course</button><a class="action" id="open" href="./course.html">Open course</a><p class="fine">Saved progress is kept locally. Your old app remains untouched. If another installed app has a separate progress history, export it there and restore it from the Progress tab here.</p></section></main><script>
+const CACHE='pmstudio-install-v3.6',MARK='content="install-v3.6"',course=new URL('./course.html',location.href).href,worker=new URL('./sw.js',location.href).href;
+const statusEl=document.getElementById('status'),detail=document.getElementById('detail'),download=document.getElementById('download'),help=document.getElementById('installHelp');
+let busy=false,reg;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)help.hidden=true;
+async function stored(){try{const c=await caches.open(CACHE),r=await c.match(course);return !!r&&(await r.text()).includes(MARK)}catch{return false}}
+function controlled(){return navigator.serviceWorker?.controller?.scriptURL===worker}
+async function refresh(){
+ if(busy)return;
+ const cached=await stored();
+ if(cached&&controlled()){statusEl.textContent='Ready for offline · v3.6';detail.textContent='Your entire course is downloaded. Tap Open course to begin.';download.hidden=true}
+ else if(cached){statusEl.textContent='Course downloaded; preparing offline access.';detail.textContent='Keep this page open online until the browser confirms offline readiness.';download.hidden=true}
+ else{statusEl.textContent='Course not downloaded yet.';download.hidden=false}
+}
+if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',refresh);navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>{reg=r;refresh()}).catch(()=>{statusEl.textContent='Offline preparation unavailable in this browser. Try Safari or the Home Screen app.'})}
+else{statusEl.textContent='Offline preparation unavailable in this browser.';detail.textContent='Use the Safari app or the Home Screen app.'}
+download.onclick=async()=>{
+ if(busy)return;busy=true;download.disabled=true;statusEl.textContent='Downloading course…';detail.textContent='This may take a little while on slow Wi-Fi. Keep the page open; the download is about 630 KB before compression.';
+ try{
+  let cached=await stored();
+  if(!cached){
+   const r=await fetch(course,{cache:'reload'});
+   if(!r.ok)throw Error('Download unavailable');
+   const body=await r.text();
+   if(!body.includes(MARK))throw Error('Incorrect version received');
+   const c=await caches.open(CACHE);
+   await c.put(course,new Response(body,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+  }
+  busy=false;download.disabled=false;await refresh();
+ }catch(e){busy=false;download.disabled=false;statusEl.textContent='Download interrupted. Tap Download course to retry.';detail.textContent='A connection is required for this one-time preparation. Existing progress is not affected.'}
+};
+refresh();
+</script></body></html>
