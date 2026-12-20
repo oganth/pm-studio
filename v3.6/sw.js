@@ -1,28 +1,33 @@
-const C='pmstudio-standalone-v3.6', MARK='content="standalone-v3.6"';
-const root=new URL(self.registration.scope);
-const page=new URL('index.html',root).href, manifest=new URL('manifest.webmanifest',root).href;
-self.addEventListener('install',e=>e.waitUntil((async()=>{
-  const c=await caches.open(C);
-  const r=await fetch(page,{cache:'reload'});
-  if(!r.ok||!(await r.clone().text()).includes(MARK))throw Error('Wrong standalone release');
-  const m=await fetch(manifest,{cache:'reload'});
-  if(!m.ok)throw Error('Manifest unavailable');
-  await c.put(page,r);
-  await c.put(manifest,m);
-  await self.skipWaiting();
-})()));
+const BOOTSTRAP="const CACHE36='pmstudio-standalone-v3.6-repair1',MARK36='content=\"v3.6-cache-repair-1\"',PAGE36=new URL('./index.html',location.href).href,WORKER36=new URL('./sw.js',location.href).href;\nlet snapshotOffline36='',preparingOffline36=false;\nif('serviceWorker' in navigator && typeof document.documentElement.cloneNode==='function'){\n  const clean=document.documentElement.cloneNode(true);\n  clean.querySelector('#view').replaceChildren();\n  clean.querySelector('#status').textContent='Preparing offline \u00b7 v3.6';\n  snapshotOffline36='<!doctype html>\\n'+clean.outerHTML;\n}\nlearn();\nfunction bounded36(p,ms){let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(new Error('Timed out')),ms)})]).finally(()=>clearTimeout(t))}\nfunction offlineRetry36(message){\n  if(!memStorage){st.textContent='Progress storage unavailable \u00b7 export notes';return}\n  st.textContent=message+' ';\n  const b=document.createElement('button');b.textContent='Retry';b.className='ghost';b.style.cssText='font-size:12px;min-height:36px;padding:4px 5px;text-decoration:underline';b.onclick=prepareOffline36;st.appendChild(b);\n}\nasync function workerCheck36(){\n  const ctrl=navigator.serviceWorker.controller;\n  if(!ctrl||ctrl.scriptURL!==WORKER36||ctrl.state!=='activated')return false;\n  return new Promise(resolve=>{\n    const ch=new MessageChannel(),timer=setTimeout(()=>{ch.port1.close();resolve(false)},1200);\n    ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data===CACHE36)};\n    try{ctrl.postMessage('PM_STUDIO_REPAIR_VERSION',[ch.port2])}catch{clearTimeout(timer);ch.port1.close();resolve(false)}\n  })\n}\nasync function cacheCheck36(){\n  const c=await caches.open(CACHE36),r=await c.match(PAGE36);\n  return !!r&&(await r.text()).includes(MARK36)\n}\nasync function prepareOffline36(){\n  if(preparingOffline36)return;\n  if(!('serviceWorker' in navigator)||!('caches' in window)||!snapshotOffline36){\n    offlineRetry36('Offline storage unavailable. Open in Safari.');return\n  }\n  preparingOffline36=true;\n  if(memStorage)st.textContent='Saving offline copy \u00b7 v3.6';\n  try{\n    // Save the already-loaded, self-contained course. Never download it again just to install.\n    await bounded36((async()=>{\n      const c=await caches.open(CACHE36);\n      if(!await cacheCheck36())await c.put(PAGE36,new Response(snapshotOffline36,{headers:{'Content-Type':'text/html; charset=utf-8'}}));\n      if(!await cacheCheck36())throw new Error('Offline copy not verified');\n    })(),8000);\n    if(!await workerCheck36()){\n      if(memStorage)st.textContent='Finalizing offline access \u00b7 v3.6';\n      const reg=await bounded36(navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}),10000);\n      if(navigator.onLine)reg.update().catch(()=>{});\n      const end=Date.now()+10000;let confirmed=false;while(Date.now()<end){if(await workerCheck36()){confirmed=true;break}await new Promise(r=>setTimeout(r,300))}if(!confirmed)throw new Error('Offline worker not active');\n    }\n    if(!await bounded36(cacheCheck36(),4000))throw new Error('Offline copy missing');\n    if(memStorage)st.textContent='Ready for offline \u00b7 v3.6';\n  }catch(e){\n    offlineRetry36('Offline not ready \u00b7 v3.6');\n  }finally{preparingOffline36=false}\n}\nif('serviceWorker' in navigator){\n  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!preparingOffline36)prepareOffline36()});\n  window.addEventListener('online',()=>{if(!preparingOffline36)prepareOffline36()});\n  prepareOffline36();\n}else if(memStorage)st.textContent='Offline cache unavailable in this browser';\n";
+const C='pmstudio-standalone-v3.6-repair1',OLD='pmstudio-standalone-v3.6',MARK='content="v3.6-cache-repair-1"';
+const root=new URL(self.registration.scope),page=new URL('index.html',root).href;
+const manifest=new URL('manifest.webmanifest',root).href;
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('message',e=>{if(e.data==='PM_STUDIO_VERSION'&&e.ports[0])e.ports[0].postMessage(C)});
+self.addEventListener('message',e=>{
+  if(e.data==='PM_STUDIO_REPAIR_VERSION'&&e.ports[0])e.ports[0].postMessage(C);
+  if(e.data==='PM_STUDIO_VERSION'&&e.ports[0])e.ports[0].postMessage('repair-available');
+});
+function valid(html){return html.includes(MARK)&&html.includes('content="standalone-v3.6"')}
+async function oldCopy(){
+  const old=await caches.open(OLD),r=await old.match(page);if(!r)return null;
+  const html=await r.text(),tail='learn();async function cacheStatus(){';
+  if(!html.includes('content="standalone-v3.6"')||!html.includes(tail))return null;
+  const upgraded=html.split(tail)[0].replace('<meta name="pm-studio-distribution" content="standalone-v3.6">','<meta name="pm-studio-distribution" content="standalone-v3.6"><meta name="pm-studio-offline-repair" content="v3.6-cache-repair-1">').replace('v3.6 · Checking offline cache','Preparing offline · v3.6')+BOOTSTRAP+'</script></body></html>';
+  return new Response(upgraded,{headers:{'Content-Type':'text/html; charset=utf-8'}})
+}
+function help(){return new Response('<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>PM Studio</title><style>body{font:18px system-ui;max-width:600px;margin:48px auto;padding:20px;background:#152324;color:#e8f5ef}button{font:inherit;padding:14px;margin-top:12px}</style><h1>Offline copy not ready</h1><p>PM Studio has not yet saved the full course in this app. Connect to Wi-Fi and retry. Your saved lesson progress has not been cleared.</p><button onclick="location.reload()">Retry</button>',{headers:{'Content-Type':'text/html; charset=utf-8'}})}
+async function navigation(){
+  let c;try{c=await caches.open(C);const cached=await c.match(page);if(cached&&valid(await cached.clone().text()))return cached;
+    const upgraded=await oldCopy();if(upgraded){try{await c.put(page,upgraded.clone())}catch{}return upgraded}
+  }catch{}
+  // A first-time visitor needs the course once. Never return a blank network error.
+  try{const r=await fetch(page,{cache:'reload'});if(r.ok&&valid(await r.clone().text())){if(c)try{await c.put(page,r.clone())}catch{}return r}}catch{}
+  return help();
+}
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
-  if(e.request.mode==='navigate'&&(u.pathname===root.pathname||u.pathname===new URL(page).pathname)){
-    e.respondWith((async()=>{const c=await caches.open(C);const cached=await c.match(page);
-      if(cached)return cached;
-      const r=await fetch(page,{cache:'reload'});
-      if(!r.ok||!(await r.clone().text()).includes(MARK))return Response.error();
-      await c.put(page,r.clone());return r;
-    })());return;
-  }
-  if(u.href===manifest)e.respondWith((async()=>{const c=await caches.open(C);return (await c.match(manifest))||fetch(e.request)})());
+  if(e.request.mode==='navigate'&&(u.pathname===root.pathname||u.pathname===new URL(page).pathname)){e.respondWith(navigation());return}
+  if(u.href===manifest)e.respondWith((async()=>{try{const c=await caches.open(C),r=await c.match(manifest);if(r)return r;const old=await caches.open(OLD),prev=await old.match(manifest);if(prev)return prev;const fresh=await fetch(e.request);if(fresh.ok)try{await c.put(manifest,fresh.clone())}catch{}return fresh}catch{return new Response(JSON.stringify({id:root.pathname,name:'PM Studio v3.6',short_name:'PM Studio 3.6',start_url:'./index.html',scope:'./',display:'standalone',background_color:'#101827',theme_color:'#101827'}),{headers:{'Content-Type':'application/manifest+json'}})}})());
 });
