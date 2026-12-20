@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="pm-studio-release" content="standalone-launch-v3.6"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111b1d"><title>Open PM Studio v3.6</title><style>html{color-scheme:dark}body{margin:0;background:#111b1d;color:#e8f3ec;font:17px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:28rem;margin:12vh auto;padding:24px}h1{line-height:1.2;font-size:2rem}p{color:#aac2bb}button,a{box-sizing:border-box;display:block;text-align:center;width:100%;font:inherit;font-weight:650;border-radius:12px;padding:12px;margin-top:14px}button{background:#91dfc1;color:#12362b;border:0}a{color:#91dfc1;border:1px solid #475d59;text-decoration:none}button[disabled]{opacity:.65}button[hidden]{display:none}</style></head><body><main><h1>PM Studio v3.6</h1><p id="message" role="status" aria-live="polite">Preparing the dedicated v3.6 offline edition. Keep this page open and stay connected until the app opens.</p><button id="retry" hidden>Retry preparation</button><a href="./index.html">Open v3.6 directly</a><p>Your previous progress remains on this device. This page does not remove your existing offline apps or stored data.</p></main><script>
+const msg=document.getElementById('message'),retry=document.getElementById('retry');
+const expected=new URL('./sw.js',location.href).href;
+let attempt=0;
+async function prepare(){
+ const id=++attempt;retry.hidden=true;retry.disabled=true;msg.textContent='Downloading the v3.6 offline edition. Keep this page open.';
+ if(!('serviceWorker' in navigator)){msg.textContent='Offline setup is unavailable here. Open v3.6 directly in Safari.';return}
+ let timer;
+ try{
+  const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  await new Promise((resolve,reject)=>{
+   function check(){
+    if(reg.active&&reg.active.state==='activated'&&reg.active.scriptURL===expected){clearTimeout(timer);resolve();return}
+    if(reg.installing&&reg.installing.state==='redundant'){clearTimeout(timer);reject(Error('Download failed'))}
+   }
+   function watch(w){if(w)w.addEventListener('statechange',check)}
+   watch(reg.installing);watch(reg.waiting);watch(reg.active);
+   reg.addEventListener('updatefound',()=>watch(reg.installing));
+   navigator.serviceWorker.addEventListener('controllerchange',check);
+   timer=setTimeout(()=>reject(Error('Download is taking longer than expected')),90000);
+   check();
+  });
+  if(id===attempt){msg.textContent='Opening your dedicated v3.6 app…';location.replace('./index.html')}
+ }catch(e){if(id===attempt){msg.textContent='The v3.6 download could not finish yet. Check your connection and retry. Your existing progress is safe.';retry.hidden=false;retry.disabled=false}}
+ finally{clearTimeout(timer)}
+}
+retry.onclick=prepare;prepare();
+</script></body></html>
