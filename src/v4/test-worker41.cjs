@@ -1,0 +1,11 @@
+const vm=require('vm'),fs=require('fs'),assert=require('assert');
+(async()=>{const base='https://oganth.github.io/pm-studio/v3.6/',page=base+'index.html',src=fs.readFileSync('studio41.html','utf8'),events={},stores=new Map();let fetches=0,online=true,claimed=false,installed=false;const caches={open:async n=>{if(!stores.has(n))stores.set(n,new Map());const m=stores.get(n);return{put:async(k,v)=>m.set(k,v.clone()),match:async k=>m.get(k)?.clone()}},match:async(k)=>{for(const m of stores.values())if(m.has(k))return m.get(k).clone()}};
+const self={registration:{scope:base},addEventListener:(n,f)=>events[n]=f,skipWaiting:async()=>{installed=true},clients:{claim:async()=>{claimed=true}}};const ctx=vm.createContext({self,caches,URL,Response,AbortController,setTimeout,clearTimeout,fetch:async()=>{fetches++;if(!online)throw Error('Offline');return new Response(src,{headers:{'Content-Type':'text/html'}})}});vm.runInContext(fs.readFileSync('upgrade-worker.js','utf8'),ctx);
+let promise,task;events.install({waitUntil:p=>promise=p});await promise;assert(installed);assert.equal(fetches,0);events.activate({waitUntil:p=>promise=p});await promise;assert(claimed);
+async function go(url){task=null;events.fetch({request:{url,method:'GET',mode:'navigate'},respondWith:p=>promise=p,waitUntil:p=>task=p});const res=await promise;if(task)await task;return res.text()}
+assert((await go(base+'launch.html')).includes('studio-v4.1'));online=false;assert((await go(page)).includes('studio-v4.1'));assert((await go(base+'course.html')).includes('studio-v4.1'));assert((await go(base+'studio.html')).includes('studio-v4.1'));assert((await go(base)).includes('studio-v4.1'));
+let replied;events.message({data:'PM_STUDIO_41',ports:[{postMessage:v=>replied=v}]});assert.equal(replied,'pmstudio-v4.1::/pm-studio/v3.6/');
+let intercepted=false;events.fetch({request:{url:base+'install/index.html',method:'GET',mode:'navigate'},respondWith:()=>intercepted=true});assert(!intercepted,'parent may not intercept child scope');
+stores.clear();assert((await go(page)).includes('not available offline yet'));
+console.log('PASS: zero-network install; fresh launch, cache fallback for every entrypoint, scope isolation, version handshake, missing cache shows recovery help, no cache deletion.');
+})().catch(e=>{console.error(e);process.exit(1)});

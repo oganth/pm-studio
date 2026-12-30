@@ -1,10 +1,20 @@
-# PM Studio 4.0
+# PM Studio 4.1
 PM interview preparation studio for Product Sense and Analytical Thinking. Self-contained HTML/CSS/JS, no external runtime dependency. All case material is original practice or paraphrased publicly reported themes; the rubric is self-assessment, not official Meta scoring.
 
 ## Build and validate
-From this directory, run `python3 build.py`, then `node --check studio40.js`, `node test40.cjs`, and `node test-worker40.cjs`.
-The generated `studio40.html` is identical at the existing root, v3.6 and install entrypoints. Use the same `upgrade-worker.js` in each scope. Existing manifests and their IDs remain unchanged.
+From this directory, run `python3 build.py`, then `node --check studio41.js`, `node test41.cjs`, and `node test-worker41.cjs`.
+The generated `studio41.html` is identical at the existing root, v3.6 and install entrypoints. Use the same `upgrade-worker.js` in each scope. Existing manifests and their IDs remain unchanged.
 The base HTML is the prior deployed v3.6 app. Never reorder existing lesson IDs, case indices, or the existing localStorage key `pmstudio-mastery-v2`. New features live in a v4 namespace. Backups include the previous data as well as new records.
+
+## 4.1 release — Field Notes design system
+- Editorial light and dark themes with cream, ink, cobalt and amber; progress and completion colors have distinct meaning.
+- One prominent continuation action, accessible coverage ring, weekly learning rhythm, secondary recall/practice actions, grouped unfinished lessons.
+- Reader styles prioritize long-form text, contrast, legibility, section navigation and concrete lesson examples.
+- Responsive layouts use two columns only when enough space is available; keyboard-safe bottom tabs and reduced motion behavior remain.
+- All progress, course content, settings, case indices, manifests, storage keys and existing paths are retained. No external UI dependency or font fetch.
+- The new `studio.html` alias in each existing scope can bypass older workers that intercepted only old entrypoint names; it still uses the same origin. An installed iOS app and Safari may store data separately.
+
+Design references: [Impeccable](https://github.com/pbakaus/impeccable) (critique, hierarchy, distillation), [shadcn/ui](https://github.com/shadcn-ui/ui) and [Radix](https://github.com/radix-ui/primitives) (accessible consistent controls), [Tremor](https://github.com/tremorlabs/tremor) (readable dashboard hierarchy), [Magic UI](https://github.com/magicuidesign/magicui) (purposeful restrained motion), [Tabler](https://github.com/tabler/tabler-icons) (consistent icon approach), [Apple HIG Color](https://developer.apple.com/design/human-interface-guidelines/color/) and [Typography](https://developer.apple.com/design/human-interface-guidelines/typography). These are references, not imported dependencies.
 
 ## 4.0 release
 - One next-lesson action; grouped remaining and completed foundations, 33 field examples, reading-size and section navigation controls.
