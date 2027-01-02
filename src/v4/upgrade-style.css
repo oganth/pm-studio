@@ -206,3 +206,33 @@ nav button[aria-current=page] .glyph {font-weight:800}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* v4.2: learning is readable in steps, with spoken reasoning visually distinct. */
+.teaching42 {margin:20px 0!important;padding:19px!important;border:1px solid var(--line)!important;background:var(--paper)!important;border-radius:16px!important}
+.teaching42>h2 {margin:0 0 12px!important;font-size:calc(24px * var(--scale));line-height:1.22}
+.teaching-topic42 {font-weight:680;color:var(--muted);font-size:calc(17px * var(--scale));line-height:1.45;margin:0 0 12px!important}
+.teaching42 .case-prompt {margin:12px 0 17px;line-height:1.55;font-size:calc(16px * var(--scale))}
+.teaching-steps42 {list-style:none;counter-reset:teach42;margin:14px 0 21px;padding:0}
+.teaching-steps42>li {counter-increment:teach42;position:relative;padding:16px 0 16px 32px;border-top:1px solid var(--line);min-width:0}
+.teaching-steps42>li:before {content:counter(teach42);position:absolute;left:0;top:17px;display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:var(--soft);color:var(--accent);font-weight:800;font-size:12px}
+.teaching-steps42>li h3 {font-size:calc(18px * var(--scale));line-height:1.37;margin:0 0 7px!important;letter-spacing:-.025em}
+.teaching-steps42>li p {margin:0;line-height:1.68;font-size:calc(16px * var(--scale));letter-spacing:0}
+.spoken42 {padding:16px;background:var(--surface37);border-radius:12px;margin:12px 0 17px;border-left:3px solid var(--accent)}
+.spoken42 h3,.push42 h3,.decision42 h3 {font-size:calc(18px * var(--scale));line-height:1.32;margin:0 0 9px!important}
+.spoken42 p {margin:0;line-height:1.65;font-size:calc(16px * var(--scale));letter-spacing:0}
+.push42 {border:1px solid var(--line);border-radius:10px;padding:15px;margin:16px 0}
+.push42 p {font-size:calc(16px * var(--scale));line-height:1.6;margin:8px 0}
+.push42 p:last-child {margin-bottom:0}
+.case-coach42>summary {font-weight:780;color:var(--accent)}
+.decision42 {padding:5px 0 12px}
+.decision42 p,.lab-coach42 p {line-height:1.65}
+.lab-coach42 {border-top:1px solid var(--line);padding-top:14px;margin:14px 0}
+.recover-action42 {margin:14px 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.restore-list42 h2 {margin:0 0 12px}
+.restore-row42 {display:flex;gap:12px;align-items:flex-start;padding:12px 0;margin:0;border-bottom:1px solid var(--line);cursor:pointer;font-size:calc(16px * var(--scale));line-height:1.45}
+.restore-row42:last-child{border-bottom:0}
+.restore-row42 input {width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.restore-row42 span {min-width:0;display:block}
+.restore-row42 b,.restore-row42 small{display:block}
+.restore-row42 small {font-weight:450;margin-top:4px}
+@media(max-width:400px){.teaching42{padding:15px!important}.teaching-steps42>li{padding-left:29px}.spoken42,.push42{padding:13px}}

@@ -1,0 +1,266 @@
+# Each section has a scenario, decisions explained in plain language, sample spoken answer and pushback.
+@fp0
+Fast grocery delivery: define the outcome before choosing a feature.
+>Start with the job|A shopper needs the ingredients they actually ordered in time to cook dinner. Speed without the right ingredients does not solve that job.
+>Work backwards|Three conditions must hold: the basket is available, the store can prepare it, and a courier can reach the shopper before dinner. If any condition fails, faster tracking won't help.
+>Separate truth from assumption|A time deadline is real; the assumption that shoppers will accept every substitution is untested. Ask which essentials cannot be replaced and how late is too late.
+>Choose a mechanism|If unavailable items are the frequent failure, reserve inventory at checkout or offer shopper-approved substitutes. If delivery capacity is the bottleneck, improve slot promises instead.
+!I'd define success as an accurate, useful basket delivered by the time the customer needs it. Working backwards, that requires stock, preparation and delivery capacity. I wouldn't assume a faster courier is the answer. I'd first measure where the promise breaks, then test the smallest change to that condition.
+?Interviewer: What if delivery is already fast?|Then speed is not the main unresolved job. Compare completeness, substitutions and reliability; choose the largest proven failure.
+@fp1
+Build a consistent reading habit for busy adults.
+>Define the job|Someone who wants to read after work needs an enjoyable book, usable time, and a way to resume after interruptions. Reading is the result, not opening an app.
+>Find what differs|Time-constrained readers have small gaps; selection-constrained readers spend their gaps choosing; motivation-constrained readers have time and books but do not come back. Assign the current reading occasion by the main obstacle.
+>Choose a specific group|Start with readers who want to read and already have books but get interrupted. A working parent on a 10-minute break is a concrete example. They need to get into a book quickly, not more recommendations.
+>Build two different mechanisms|A short, resumable reading session reduces the startup cost; a flexible plan tied to existing routines reduces planning effort. Test whether either increases reading on multiple days without making the app a chore.
+!I'd focus on willing readers whose days are fragmented, rather than all busy adults. A parent with 10 minutes between tasks needs a way to resume and finish a meaningful passage. Someone who doesn't know what to read needs discovery instead. I'd pilot instant resume and flexible reading goals, measure repeat reading sessions and enjoyment, and avoid treating app opens as success.
+?What if most users never find a book they like?|Switch to selection-constrained readers; improve the first choice before adding habit tools.
+@fp2
+A learning feature raises starts by 20%, but proficiency falls.
+>Locate the value|Learning occurs when someone can explain or apply the concept later. Starting or finishing screens is an intermediate action.
+>Define a measurable outcome|Weekly learners who demonstrate a target skill on a delayed independent problem, with consistent assessment and coverage. Track how many eligible learners are actually measured.
+>Trace the possible failure|More starts might come from beginners who are harder to assess; shorter material might reduce understanding; the test may have changed. Compare prior skill, content, time and assessment versions.
+>Make a decision|Do not launch based on starts alone. Compare proficiency within comparable cohorts, estimate the size and uncertainty of any decline, and test design changes that preserve learning.
+!Starts going up is encouraging only if it leads to learning. I'd prioritize delayed independent application, not a start event. I would check whether the fall is a change in learner mix, a real teaching effect, or instrumentation. If comparable learners show a material proficiency loss, I'd hold rollout even if completion rises.
+?What if proficiency is unchanged but fewer learners take the assessment?|Report coverage and sample nonrespondents. Missing scores are not proof of no harm.
+@dc0
+Find a study partner: break an ambiguous problem into decisions.
+>Cut by actor|Learners want a suitable partner; potential partners need a reason to participate; organizers may provide reliable meeting opportunities. This tells us whose value and effort must be balanced.
+>Cut by occasion|Learners with a fixed upcoming exam need compatible timing; ongoing learners need repeated accountability; learners stuck on a concept need expertise. Each calls for a different matching design.
+>Pick the cut that changes your choice|If the goal is a reliable session this week, urgency and compatible availability matter more than demographics. Choose exam-focused learners with a clear deadline and seed partners in one course.
+>Trace the next branch|Once this audience is chosen, ask whether sessions fail due to no available partner, poor topic fit or no-shows. Test those before committing to a product.
+!I'd first map both sides of the exchange, then segment the learner's immediate job. Exam preparation, ongoing routine and urgent concept help require distinct experiences. I'll select exam-focused learners in one course if there is enough partner supply, then identify which condition prevents a successful session.
+?What if no suitable partner is available in that course?|Supply is now the constraint; recruit tutors or seed group sessions rather than improving matching.
+@dc1
+Reframe a product for parents managing children's screen time.
+>What is fixed|Parents and children, managing screen time. Don't substitute a general parenting or social app problem. Acknowledge the child's autonomy and age-appropriate needs.
+>What is unclear|Does management mean reduce excessive use, protect sleep, make educational use easier, or reduce conflict? These are different outcomes.
+>Choose an outcome|Assume the recurring problem is conflict and disrupted routines for families with school-age children. Success is mutually understood, appropriate routines, not the smallest number of minutes.
+>Show how framing affects the rest|Parents who need help agreeing on limits differ from those who need cross-device visibility or timely intervention. The framing helps decide what to segment, not what to build.
+!I'd restate the question as helping families agree on healthy, age-appropriate routines and follow them without recurring conflict. Is the primary objective sleep, safety, or reducing conflict? If open, I'll focus on predictable routines. I'll segment by the main barrier to agreement or execution and then validate the cause.
+?What if the interviewer wants to reduce late-night use specifically?|Keep the audience, narrow success to sleep-related routines, and prioritize bedtime conditions rather than general screen-time content.
+@dc2
+Make airport waiting useful: segment travelers by what they can actually do.
+>Choose one variable|Start with discretionary time after allowing for gate travel, security, boarding and uncertainty. A two-hour layover is not necessarily two free hours.
+>Short usable wait (under about 30 minutes)|A traveler can find a nearby restroom, food or gate without risking the flight. Needs: dependable gate proximity and fast choices.
+>Moderate usable wait (30–120 minutes)|A traveler could eat, work, charge devices or rest if the available time is clear. Needs: nearby options with duration, queue and walk time.
+>Long usable wait (over two hours)|An overnight or long connection may justify a lounge, shower, quiet rest or larger excursion. Needs: comfort, operating hours and reliable return timing. These are illustrative bands, not facts about travelers.
+!I'd segment by usable free time, not simply business versus leisure travelers. A 25-minute window needs quick tasks near the gate; a 90-minute window opens meaningful meal or work options; a three-hour window supports rest or longer experiences. I'd start with moderate waits if volume is sufficient: there is enough time to create value but a real risk of wasting it. I'd validate how many people actually have that window and whether alternatives solve it.
+?What if the goal is reducing missed connections rather than improving wait quality?|Then connection tightness and transfer complexity are the primary axis. Use safe transfer completion as the outcome.
+@dc3
+Improve first-time podcast onboarding.
+>Map the journey|A listener has a reason to listen, finds a show, evaluates a particular episode, starts, and returns if it is worthwhile.
+>Separate two specific needs|Discovery failure: a listener who has never tried podcasts doesn't know what fits a 20-minute commute. First-use failure: a listener selects a show but the opening or length disappoints. These are different problems.
+>Choose the bottleneck|Assume the first decision is hard and existing browsing already has abundant supply. Prioritize helping the listener identify one relevant episode with clear duration and preview.
+>Compare mechanisms|A recommendation based on a listening occasion narrows choices; a human-curated starter collection gives trustworthy variety. Test first satisfying listens per eligible newcomer and repeat, not only clicks.
+!I'd focus on new listeners who want a podcast but don't know where to begin. The journey breaks before their first valuable listen; more options could make this worse. I'll test a concise starter list tied to occasion against the existing feed and measure meaningful first listens plus next-week return.
+?What if listeners already start episodes but abandon them after a minute?|Move the opportunity to expectation mismatch or content quality, not discovery.
+@dc4
+WhatsApp Business meaningful interactions decline 8%.
+>Verify the signal|Define an eligible customer-business interaction and what made it meaningful. Check reporting delays, event definitions and encryption-safe data coverage.
+>Split the outcome|Eligible customer-business intents × fraction reaching a business × fraction receiving a timely response × fraction with verified resolution. Do not assume every message is a complete interaction.
+>Compare three explanations|Demand: fewer people initiate tasks; delivery/friction: the same intents fail to reach merchants; capacity: merchants receive them but fail to respond or resolve them. Compare volume and conditional rates separately.
+>Prioritize evidence|Check regional/merchant cohorts, versions and business-hour traffic. Use delivery and response metadata or consented workflow/survey signals rather than reading encrypted content.
+!I'd first confirm the 8% decline reflects the same eligible interactions. I'll identify whether fewer customers initiate, fewer reach a business, or fewer get a successful response. If initiations are stable but response time and unresolved tasks worsen in one segment, I'll investigate merchant capacity or notification delivery before making a recommendation.
+?What if only the confirmation event fell?|Validate instrumentation and sampled actual outcomes before calling it a product decline.
+@dc5
+Measure the success of a local tennis partner product.
+>Map the exchange|A player needs a compatible person, time and venue; a partner needs the same. Both receive value only when they meet and play, not when a matching algorithm suggests a profile.
+>Define one primary metric|Weekly unique players with at least one mutually confirmed completed tennis session in the service. Dedup player within the week, exclude cancelled sessions and self-confirmation alone.
+>Make it observable|Ask both participants to confirm after the scheduled session; optionally sample nonrespondents. Report the share of scheduled sessions with confirmation and avoid interpreting unconfirmed as no-play automatically.
+>Choose drivers and guardrails|Eligible intents, invitations accepted, commitments confirmed, attendance per commitment. Track safety reports, no-show rate and host/player burden. Repeat play checks durability.
+!Our job is to help someone actually play tennis. I'd use weekly unique players completing a mutually confirmed session, rather than matches generated. I'd monitor the confirmation coverage because play happens offline, then break down the funnel from intent to commitment to attendance and guard against unsafe or unreliable matches.
+?What if participants stop confirming but still play?|Use representative follow-up to distinguish verification loss from attendance loss. Do not change the metric until calibrated.
+@dc6
+Confirmed local plans fall despite better viable responses.
+>Write the identity|Confirmed plans = eligible intents × viable response rate × confirmation rate among viable responses. Define each at the intent level and same time window.
+>Compute the baseline|1,000 × 50% × 60% = 300. The new viable response rate is 60% and new confirmations are 270, so conditional confirmation equals 270 ÷ 600 = 45%.
+>Bridge the movement|At the old 60% confirmation, the new 60% response rate would yield 360 (+60). Reducing conditional confirmation to 45% removes 90; net change −30. This bridge uses one stated order, not a causal estimate.
+>Investigate the bottleneck|More viable-looking responses may have lower time fit or commitment. Compare response quality, groups and intent mix; test better commitment or stricter matching if evidence supports it.
+!The total fell 10%, but the top of the funnel improved. The conditional confirmation rate fell from 60% to 45%. If it held, we'd expect 360 plans, so that downstream loss more than offset the reach gain. I'll isolate whether response quality or coordination changed and validate by cohort.
+?What if newly eligible users are different?|Compare within stable cohorts and report mix effect separately; aggregate changes need not imply within-cohort deterioration.
+@dc7
+Matching experiment: confirmations +3pp, no-shows +2pp, hard no-show limit +1pp.
+>Understand the units|The point estimates are absolute percentage-point changes. Confidence intervals are +1 to +5 for confirmation and 0 to +4 for no-shows. Confirm the denominator for each.
+>Respect the constraint|A hard no-show limit is not something to trade away for more confirmations. The observed harm exceeds it, and the interval includes unacceptable values.
+>Compare realistic options|Full launch risks breaking the agreed reliability threshold. Hold and improve commitment or restrict to a proven safe cohort; measure again with enough precision.
+>Make a reversible decision|Do not expand broadly now. Set a clear stopping criterion and repeat test after reducing no-shows. If serious safety harms emerge, stop immediately.
+!I'd hold broad rollout. The confirmation upside is credible, but the no-show estimate is already above our hard +1-point limit and the interval does not rule out worse harm. I'll find which matches fail and try mutual commitment or narrower eligibility, then retest with the same success and guardrails.
+?What if no-show true effect turns out to be zero?|If the estimate is precise enough to exclude unacceptable harm and confirmation gains are durable, a staged launch becomes reasonable.
+@dc8
+WhatsApp booking product, followed by a decline in successful bookings.
+>Product Sense: identify the job|Small businesses need enough confirmed bookings without endless back-and-forth. A solo hairdresser, a busy clinic receptionist and a business with an existing scheduler have very different constraints.
+>Choose the audience and mechanism|Assume small appointment businesses with manual availability and repeated messaging are underserved. A shared slot confirmation and reminders address coordination; integrate existing calendars where relevant.
+>Analytical Thinking: define the outcome|Weekly unique customer-business pairs completing a confirmed booking, with cancellation and attendance tracked separately. Distinguish demand, offered slots, accepted slots and completed bookings.
+>Respond to new evidence|If intents grew while completion fell, compare available slots per intent, acceptance and attendance. More demand can overwhelm capacity. Diagnose the stage before suggesting more growth.
+!My Product Sense answer would prioritize appointment businesses that have demand but no reliable booking workflow. My Analytical Thinking answer would measure completed appointments, not message traffic. If booking intents rose and completions fell, I'd inspect slot availability and conditional completion. If capacity is the bottleneck, improving discovery would make the experience worse.
+?What if providers already have great scheduling tools?|Start with integration and handoff rather than building a second calendar.
+@l1
+Improve existing local Facebook Groups.
+>Restate the fixed scope|We are working on existing local groups, so new group creation is out. The actors are members, contributors and admins.
+>Clarify the outcome|Is the goal trusted information, participation in local activities or durable connection? Each demands different groups, problems and metrics.
+>Make a useful assumption|If the interviewer leaves the goal open, focus on members finding actionable, trustworthy local answers. Do not assume a feature or that everyone wants more posts.
+>Outline the path|Compare members' jobs, select an underserved one, study where the journey fails, propose alternatives, choose a measurable solution.
+!I'll focus on existing local Facebook Groups. They help neighbors find trustworthy information, coordinate activities and connect. Is there a particular outcome you'd like me to prioritize? If not, I'll focus on helping members get useful local answers, because this is a recurring reason to join. I'll compare member needs and admin constraints, prioritize a gap, then propose and validate a solution.
+?What if the interviewer specifies event attendance?|Keep local groups, shift to coordination and attendance. Your audience, problems and primary outcome must change accordingly.
+@l2
+Why should Instagram improve local service discovery?
+>Start from the user job|A homeowner needs a trustworthy local barber, repair professional or photographer who is available and fits their budget. Seeing attractive posts is inspiration, not a completed discovery job.
+>Identify existing alternatives|Google search, referrals, booking sites and Instagram business profiles. Instagram's visual examples and creator/business network can demonstrate quality, but availability and location may be hard to establish.
+>Explain the gap and right to win|Instagram can bridge the step from visual inspiration to credible shortlist and inquiry using verified attributes. It need not own the entire transaction.
+>Set a testable goal|Measure qualified inquiries that lead to mutually confirmed bookings or sampled resolution, not total local content impressions. Compare existing alternatives and supplier burden.
+!I'd pursue this if people already use Instagram to discover local providers but struggle to turn inspiration into a confident decision. Our advantage is visual evidence of work and an existing business network. I'd make availability and service area clearer, then test whether qualified inquiries lead to bookings. If users already book effortlessly elsewhere, I'd integrate rather than build an owned marketplace.
+?What if local business supply is sparse?|Start in dense categories and markets or partner with existing providers; better ranking cannot manufacture real availability.
+@l3
+Group vacation: choose a segmentation axis that changes the product.
+>Compare two axes|Budget flexibility changes which options people can afford; coordination complexity changes how the group makes a decision. For reliable shared decisions, coordination is more directly relevant.
+>Aligned groups|Four friends with a shared weekend and similar budget. Their problem is quickly agreeing on one option; a simple shared shortlist and confirmation are enough.
+>Conflicting constraints|Six friends with different schedules or spending limits. They need private preference collection, options everyone can afford and a clear decision deadline.
+>Multi-household groups|Three families with children, different arrival times and subplans. They need separate planning spaces plus shared commitments on key dates. Put each trip in one bucket by the hardest decision it requires.
+!I'd segment trips by the complexity of reaching agreement. Aligned groups need quick consensus; groups with conflicting schedules or budgets need a way to surface constraints and rank viable options; multi-household trips need subplans plus shared commitments. I'd start with conflicting groups because the unmet coordination work is clear, while the full multi-household problem is more expensive to solve. I'd validate how often plans stall and whether current group chats solve it.
+?What if the strategic goal is affordability for travelers?|Then budget flexibility becomes a better primary lens. Change segmentation to hard budget cap, trade-off flexibility and premium convenience.
+@l4
+Grocery reorders: choose a lifecycle lens.
+>State the objective|We want customers who have tried grocery delivery to return for their next eligible restock. Age alone doesn't tell us where retention breaks.
+>First-order customers who did not return|Someone just received groceries for the first time. They may not trust quality or understand substitutions; diagnose first-order satisfaction and second-order conversion.
+>Irregular repeat customers|Someone orders every few weeks, but restocks elsewhere when stock or delivery is unreliable. They need dependable saved baskets, preferred substitutions or delivery options.
+>Lapsed habitual customers|Someone used to order every week and stopped. They may have had repeated failures or switched retailer. Investigate the trigger and offer recovery, not generic acquisition messaging.
+!For retention I'd segment by lifecycle, because each stage has a different reason for not returning. I'd compare the size, repeat gap and recoverability of first-order non-returners, irregular repeat customers and lapsed regulars. If irregular restock customers are a large, high-intent group experiencing recurring stock failures, I'd prioritize reliable reorder. If the objective were a new grocery product, shopping mission would be a better starting axis.
+?What if age predicts retention strongly?|Ask what mechanism explains the relationship (mobility, time, digital literacy). Segment by that need if it changes the solution.
+@l5
+Reliable weekly grocery restock: repair overlapping segments.
+>Why the original groups fail|A parent can be a weekly shopper and use SNAP benefits. These labels mix household role, shopping frequency and a payment/access constraint. You cannot tell which experience that person needs from those buckets.
+>Group 1 — shoppers blocked by missing essentials|A parent orders milk, diapers and cereal each Sunday, but diapers are often unavailable or substituted badly. Even with affordable and on-time delivery, the order fails their job. They need dependable stock, accurate item availability and acceptable substitutions.
+>Group 2 — shoppers blocked by unreliable timing|A night-shift worker can afford the right items but only has a 30-minute receiving window. The basket is complete, yet a late delivery means they miss it. They need trustworthy slots, updates and pickup or rescheduling options.
+>Group 3 — shoppers blocked by affordability|A customer on a tight weekly budget can find the items and accept the delivery window, but fees or unexpected price changes make the basket unaffordable. They need total-cost transparency and budget-preserving alternatives. Eligible shoppers must also be able to use supported payment methods; access is a product requirement, not a demographic persona.
+>How to assign and prioritize|Ask which single obstacle most often prevents a complete weekly restock on this occasion. Use an explicit tie rule (largest consequence or most frequent cause), and keep multiple barriers as research tags. Compare failed restocks by cause, severity, existing alternatives and our ability to help. I would start with missing essentials IF order data and interviews show it causes substantial frequent failures and stock accuracy is within our control.
+!I'd segment weekly restock shoppers by the primary thing that makes the order fail. First, shoppers who cannot reliably get their essential items—a parent trying to buy diapers. Second, shoppers who can get the items but cannot rely on the delivery window—a shift worker. Third, shoppers who have availability and time but cannot afford the total basket. These groups need different products: stock reliability, timing reliability, or cost predictability. I'd start with the availability group, assuming missing essentials are the most frequent high-severity failure and alternatives don't solve it. Before I commit, I'd validate that hypothesis with failed-order reasons and interviews; if cost is the bigger barrier, I'd change my priority. Payment eligibility is an access requirement I would not exclude.
+?What if stock problems and cost are equally prevalent?|Compare consequence and addressability rather than forcing a winner. A diaper shortage may prevent the restock; a fee may make it impossible for some households. Estimate how many successful essential baskets each intervention could unlock and enforce payment access as a requirement.
+@l6
+Library borrowing: the right cut changes with the objective.
+>Discovery objective|Segment by desired reading job: a specific title (search and availability), trusted recommendations (shortlist and samples), or browsing for inspiration (low-friction exploration).
+>Finishing objective|Segment by dominant obstacle to reading: limited uninterrupted time (resume/short sessions), access delay (hold/availability), or poor book fit (sample and swap). Same person can have a different obstacle for their next book.
+>Returning after first checkout|Segment by lifecycle: checked out but never meaningfully started; started/finished but did not borrow again; previously repeated and lapsed. Each is a different retention failure.
+>Pick the goal before cutting|If asked to improve discovery, don't solve loan expiration first. If asked to help people finish, don't use number of books borrowed as the North Star.
+!I'd first clarify whether the objective is finding, reading or returning. For discovery, I'd group by whether they know the title, need a recommendation or want to explore. For reading, the difference is the biggest barrier—time, access or fit. For retention, I'd use the point in the borrowing lifecycle where the reader stops. The segmentation changes because the decision changes.
+?What if the library wants more equitable access?|Consider accessibility and waiting-time constraints, and measure availability for underserved readers instead of only aggregate reading volume.
+@l7
+First-time furniture buyer messages three sellers but never buys.
+>Compare stage|Before contacting, dimensions and condition may be unclear. A buyer seeking a sofa that fits a 72-inch doorway might waste messages on unsuitable listings.
+>Contact stage|During conversation, sellers may not reply or legitimacy may be uncertain. A buyer cannot tell whether a posting is current, causing abandoned inquiries.
+>Commitment and pickup|Even when price is agreed, the buyer may lack a vehicle, help carrying it, or a feasible time. The deal fails despite both people wanting it.
+>Choose with evidence|Track contact-to-agreement and agreement-to-pickup separately; ask lost buyers to name the specific cause. Do not jump to a chat feature until you know where the failure occurs.
+!I wouldn't equate three messages with high purchase intent or low trust. I'd map the buyer journey and distinguish item fit, seller responsiveness and pickup feasibility. Each is a different reason a buyer may give up. If many deals fail after agreement, I'd prioritize pickup coordination; if they never agree, investigate listing information or trust.
+?What if sellers respond instantly but buyers still don't buy?|Look at agreement and pickup conversion, not response speed as a universal success metric.
+@l8
+Ride-hailing: choose a pain for reliable appointment arrival.
+>Make the goal concrete|For someone going to an appointment, arrival by the required time is what matters. Fare uncertainty, pickup ETA and cancellation affect this differently.
+>Compare severity and reach|A slightly inaccurate ETA may cause many small delays; a cancellation near the deadline can leave a person stranded; fare confusion may stop them booking at all. Compare absolute affected trips and consequence.
+>State your provisional choice|Late cancellations for appointment-sensitive trips are a strong first hypothesis because a new match consumes scarce time. Verify cancellations actually cause missed arrivals, and check alternative transport availability.
+>Define the counterfactual|If eliminating late cancellations barely changes on-time arrivals because traffic or pickup ETA dominates, prioritize the latter. Don't rely on a severity ranking without frequency.
+!For a time-critical trip, I'd prioritize the problem with the largest avoidable missed-arrival impact. My initial hypothesis is late driver cancellation: someone who loses a driver five minutes before pickup has little room to recover. I'd quantify frequency and lateness versus ETA error, then choose the intervention with the largest reliable-arrival improvement within safety and cost constraints.
+?What if fare confusion affects twice as many trips?|Determine whether it causes abandonment or missed arrivals, and compare absolute outcome losses rather than complaint counts.
+@l9
+Used furniture: three genuinely different solution mechanisms.
+>Clarify the unmet need|A buyer cannot tell if a table is damaged, stable or accurately sized before paying. Their real problem is uncertainty about condition, not lack of listings.
+>Mechanism A — better information|Require dimensions, pictures of wear and condition checklist. Low friction, useful for most listings, but sellers can misrepresent.
+>Mechanism B — independent verification|Offer condition verification for higher-value items. Reduces trust in unverified claims but adds cost and scheduling burden.
+>Mechanism C — recourse|Offer an appropriate opt-in dispute path if actual condition differs from seller representation. Reduces financial risk but may increase fraud or complexity.
+!I'd generate mechanisms that reduce uncertainty, verify truth, or limit the cost of being wrong. I'd pilot structured condition evidence for common local items first because it is cheaper and scales across sellers. If high-value fraud dominates, verification may justify its cost. Measure non-disputed completed purchases, buyer trust and seller listing effort.
+?What if buyers trust the checklist but sellers provide false information?|Add verification and reporting, monitor false confidence, and don't scale a misleading badge.
+@l10
+Local sports-partner matching: build only enough to validate attendance.
+>Choose a narrow pilot|One city, two sports, real available public venues, and seeded reliable hosts. The hardest assumption is that local people will commit and actually attend.
+>Minimum complete journey|A player specifies activity/time/level, sees a real plan, confirms a place, can cancel, and has a way to report issues or confirm attendance. This is enough to test the job.
+>Explicitly defer|Broad categories, complex profiles, payments and full social feeds do not test reliable participation. Add only when a proven bottleneck requires them.
+>Measure and manage risk|Weekly unique players with confirmed participation; attendance per commitment, repeat play, supply coverage and no-show/safety rates. Start small and stop if trust is compromised.
+!I'd pilot a thin flow in one dense community: concrete time and venue, compatible participants, mutual confirmation and a cancellation/reporting path. The pilot tests whether we can turn intent into reliable attendance. I would not build chat or a broad social network first. If few viable plans exist, focus on creating reliable hosts before improving the interface.
+?What if signups are high but attendance is low?|Trace confirmation and cancellation. Test commitment or schedule fit rather than adding acquisition spend.
+@l11
+Local sports: derive value from both sides of the exchange.
+>Actor A|A player wants to play, has a workable time and skill level, but lacks a partner. They get value after meeting and playing safely.
+>Actor B|A host or other player has a real available plan and wants reliable participants. They get value from filling appropriate slots and people showing.
+>Identify the bottleneck|In a low-density city, there may be too few reliable plans for any recommendation to work. In a dense area, supply exists but compatibility or no-show may be harder.
+>Set a goal and falsify|Pilot seeded plans. Track successful sessions, fill rate and attendance per commitment. If increasing reliable supply doesn't raise attendance, examine commitment or trust.
+!The exchange is not a match notification. It is compatible people actually meeting to play. I would measure both participants' success and identify the hard side from coverage and conversion data. In a low-density city, I suspect host supply is the constraint; I'll test that before building broad demand features.
+?What if supply is abundant but participants don't commit?|The bottleneck is likely confidence or scheduling. Segment by why invitations are not confirmed.
+@l12
+Language partner app: choose a different metric at different maturity.
+>New product goal|Prove that a viable partner experience exists. Weekly unique eligible learners who complete a mutually confirmed useful practice session; indicators are match coverage, confirmation and no-show rate.
+>Mature product goal|If the strategic objective is actual learning, improve sustained proficiency and participation. Use monthly learners who demonstrate retained improvement on a consistent opt-in assessment; report the assessment coverage and comparable baseline.
+>Why they differ|New products need reliable activation into value before optimizing deep outcomes. Established products should establish that repeat sessions create learning, not just more messages.
+>Guard both sides|Check partner quality, safety, burden and repeat. Don't count every chat as successful learning; missing proficiency tests require coverage analysis.
+!For the new app, I'd optimize real weekly practice participation—one mutually confirmed useful session. Once reliable use is established, I'd shift to durable skill improvement on a consistent assessment, with repeat practice as a driver. If measured proficiency is unavailable at scale, validate a proxy rather than claim chat volume equals learning.
+?What if mature users come just for conversation?|Clarify the strategy. Social connection may deserve a separate objective; don't impose proficiency on a social job.
+@l13
+Offline marketplace exchanges: define and instrument a metric honestly.
+>Define the outcome|Weekly unique eligible buyers with at least one completed exchange confirmed by both sides. Dedup buyer within the week and exchange by agreed listing/buyer/seller; exclude cancellations and invalid reports.
+>Identify the measurement gap|Many exchanges happen offline. The platform cannot assume that a message or one seller confirmation means money and goods changed hands.
+>Choose evidence|Use optional mutual confirmations, verified in-platform payment or fulfillment when available, and a representative sampled follow-up on eligible agreements. Explicitly report coverage.
+>Interpret the 40% rise|Suppose 1,000 agreements generated 250 confirmations before and 350 after. This could mean actual gains or better reporting. Compare sampled actual completion and stable reporting cohorts before attributing it to successful trades.
+!I'd use verified completed exchange as the value event, but treat observed confirmations as a proxy with measured coverage. A new prompt increasing seller confirmations 40% is not evidence of 40% more transactions. I'll check mutual confirmation, reporting rates and representative samples before making that claim.
+?What if only one side will confirm?|Report one-sided evidence separately and calibrate against samples, not as equivalent to mutually verified completion.
+@l14
+AI assistant: more prompts, unchanged verified success, higher negative feedback.
+>Start from the task|A user came to solve a question or task, not send more prompts. For example, obtaining an accurate return policy is valuable; repeated attempts to ask the same thing are friction.
+>Define primary metric|Weekly unique eligible users who resolve at least one verified useful task—or task resolution rate if the objective is quality per attempt. Dedup task, use user confirmations or task-specific validation, report coverage.
+>Interpret competing signals|An unchanged resolution count with 25% more prompts suggests extra effort, retries or different task mix. More negative feedback is an additional warning, not proof of a single cause.
+>Diagnose and decide|Compare task category, new vs repeat users, response accuracy, latency and retries. If quality or harm fails a threshold, pause expansion and improve the failing tasks.
+!I would choose successful task resolution over raw prompt volume. More prompts without additional verified outcomes could mean people are trying harder to get the same value. I'll test that hypothesis by task type and retry patterns, then decide based on accuracy, satisfaction and sustained user value rather than engagement alone.
+?What if prompts are up because users attempt harder tasks?|Compare like task cohorts, complexity and quality; harder use may be valuable if successful outcomes and satisfaction improve.
+@l15
+Metric tree: 50,000 buyers, 20% transact, two purchases each; buyers rise 20%, conversion falls to 18%, frequency to 1.8.
+>Identify the units|Total purchases = eligible buyers × share who transact × purchases per transacting buyer. Frequencies are conditional; do not multiply unrelated averages.
+>Calculate before and after|Before: 50,000 × .20 × 2 = 20,000. After: 60,000 × .18 × 1.8 = 19,440. Net −560 purchases, −2.8%.
+>Understand the trade-off|Transacting buyers actually grow from 10,000 to 10,800 (+8%). But transactions per transacting buyer fall, so total purchases decline. Breadth improved; depth deteriorated.
+>Connect to action|Check buyer mix, category, acquisition cohorts and seller quality before changing reach strategy. If we want more successful users, breadth may be good; if transaction value is the goal, investigate lower frequency.
+!I would separate reach, conversion and repeat frequency. Overall purchases fell from 20,000 to 19,440, even though transacting buyers increased. That means the extra users offset some conversion loss but not the frequency decline. I'd inspect new versus retained buyer cohorts and supply quality. I wouldn't call the acquisition increase a failure until I understand the value and mix.
+?What if new buyers are initially less frequent?|Compare cohort maturity and repeat after a fixed window; mix shift can explain aggregate depth without harming established buyers.
+@l16
+WhatsApp Business: response time worsens 20% in one region.
+>Validate|Confirm median versus average, clock time versus business hours, message eligibility, and event collection. Check whether stable volume hides a change in merchant mix.
+>Locate the delay|Customer message sent → notification delivered → merchant sees it → merchant replies. Use permitted metadata only; encrypted content is not available for analysis.
+>Separate hypotheses|A notification failure would show lower delivery or longer delivery delay by app version; staffing capacity would show delays at peak hours or in overloaded merchants; mix shift would show more low-capacity merchants but stable within-cohort performance.
+>Choose next step|Quantify which component accounts for the delay and test the likely mechanism. For a notification failure, compare versions and fix delivery before redesigning merchant workflows.
+!First I'll confirm the metric and isolate the regional increase. Then I separate delivery delay from merchant response delay. If delivery is stable and delays occur during peak business hours for small merchants, I'd investigate staffing or workflow capacity. If an app version shows lower notification reliability, I'd prioritize that. I would not inspect message content.
+?What if median is stable and only average rises?|Inspect tail latency, p95 by cohort and extreme unresolved messages; a few severe delays can move the mean.
+@l17
+Marketplace experiment: purchases +6%, disputes 1% to 1.5%, baseline 100k.
+>Use the same denominator|Baseline 100,000 purchases and 1,000 disputes. New 106,000 purchases × 1.5% = 1,590 disputes. Incremental purchases 6,000; incremental disputes 590.
+>Assess harm and value|A +0.5 percentage-point rate change is +50% relative. Compare dispute severity, losses, concentration by seller/category, buyer value and uncertainty, not simply 6% versus 50%.
+>Apply a decision rule|If the agreed dispute ceiling or serious harm constraint is breached, pause broad rollout. If severity is low and reporting improved, investigate before concluding actual harm rose.
+>Test a correction|Rerank verified sellers or narrow to safer categories and test successful non-disputed purchases and dispute severity.
+!I wouldn't ship just because purchases rose. The new experience adds roughly 6,000 purchases and 590 disputes at these volumes. I'd check if the extra disputes are genuine harm and whether our tolerance is crossed. If the safety or trust threshold is exceeded, I'd hold broad rollout and test narrower verified supply rather than accept the trade-off.
+?If incremental disputes are small in financial terms?|Severity and user trust can be hard constraints independent of direct cost. Make the threshold explicit.
+@l18
+Experiment with shorter learning lessons: completion improves but delayed proficiency uncertainty crosses material loss.
+>State hypothesis|Reducing lesson length makes practice manageable and encourages repeated learning, without hurting delayed independent proficiency.
+>Design the experiment|Randomly assign eligible learners, stratify by prior skill/engagement if useful, consistent curriculum and assessment, follow long enough to observe delayed skill and repeat. Avoid selecting only highly engaged users.
+>Predefine primary and guardrail|Sustained participation is the target, delayed standardized proficiency must remain within an acceptable noninferiority margin. Measure assessment coverage and dropout, sample size and uncertainty.
+>Interpret the evidence|A +10% completion improvement is promising, but a wide proficiency interval spanning meaningful loss does not establish safety. Hold larger rollout, improve precision or adjust lesson design.
+!I'd randomize learners to the current and shorter formats, and measure sustained participation with delayed independent proficiency as a noninferiority guardrail. I'd set the margin and duration upfront. Completion is up, but if we can't rule out a material learning loss, I will not conclude the new format is better. I'd extend or refine the test, including learners who disengage.
+?What if the test includes mostly existing engaged learners?|Only generalize to that population. Include representative less-engaged learners and check heterogeneous effects before expansion.
+@l19
+Full Product Sense: local volunteering, then supply constraint.
+>Original purpose|Help people turn willingness to volunteer into useful, safe community contribution. Volunteers need a suitable role; organizers need qualified reliable capacity.
+>Change the constraint|The interviewer says vetted organizers have no capacity. More volunteer discovery will produce frustration and overwhelming requests. The current hard side is organizer capacity.
+>Re-segment the hard side|Organizers constrained by onboarding/verification need efficient screening; scheduling-constrained organizers need clearer slots; repeated coordination burden needs repeat volunteer rosters. Choose a specific cause after research.
+>Revise MVP and metric|Pilot slot management and trusted repeat volunteers with a few organizers. Measure suitable filled slots, completed contribution and organizer return; protect workload and participant safety.
+!That changes my near-term choice. The goal remains meaningful contribution, but the constraint is vetted organizer capacity, not volunteer interest. I'd segment organizers by what limits capacity: screening, scheduling or coordination. If scheduling prevents them posting extra slots, I'd improve that flow and measure suitable filled and completed slots. I wouldn't expand demand until supply can handle it.
+?What if organizer capacity is fixed by regulation?|Respect the constraint. Improve suitable utilization or work with other vetted organizations rather than trying to bypass regulation.
+@l20
+Local sports: matches rise 25%, attendance falls 10%, no-show complaints increase.
+>Define the goal|Real-world participation is the outcome. Matches are an input, conditional show rate is a driver, no-show complaints are a guardrail.
+>Calculate the ratio|For comparable counts, new attendance per match relative to baseline = .90 ÷ 1.25 = .72: a 28% relative decline. Example: 1,000 matches and 400 attendances → 1,250 and 360, rates 40% to 28.8%.
+>Diagnose stages|Separate match to acceptance, acceptance to concrete time/place, commitment to attendance. Check measurement coverage, locality, sport, host reliability and whether match criteria loosened.
+>Decide based on cause|If more low-intent matches fail commitment, require clear time/venue or mutual confirmation. If actual attendance is stable and check-ins declined, fix reporting first. Monitor attendance, safety, no-show and host burden.
+!The goal is attendance, not matches. Even as matches increased, attendance per match fell about 28% relative if the counts are comparable. I'll validate reporting, then identify which step broke between match and show. If the added matches are poorly aligned and generate no-shows, I'd narrow matching criteria and test real participation rather than drive more matches.
+?What if one market accounts for the entire decline?|Localize and test in that market; avoid a global change that harms healthy markets.
+@l21
+Respond when the interviewer changes the user base halfway through.
+>Listen for the invalidated assumption|The original answer presumed people lack sports partners. If most already have friends, that assumption may not hold.
+>Identify the remaining job|Maybe they still cannot align schedules or find replacements. Existing relationships do not automatically mean reliable play.
+>Change the decision chain|Re-segment by whether users need coordination, a replacement partner, or genuinely new relationships. Choose a group with underserved value; update mechanism and metric.
+>Be concise|Acknowledge the change, state what you would verify, and revise the choice. Do not restart the entire answer.
+!If people already have sports friends, discovery may not be the gap. I'd test whether they struggle to align times or fill a missing slot; if so, coordination becomes the job and I'd design around availability and confirmed attendance. If their current arrangements already work, I'd switch to a truly underserved solo or newcomer group instead.
+?What if the interviewer disagrees with your revised assumption too?|Ask what evidence they want you to use, acknowledge uncertainty and make a defensible next decision without clinging to your original solution.
